@@ -101,6 +101,8 @@ public class ConsoleServlet extends CopsServlet
 
 	/**
 	 * May be overridden by subclasses to specify Custom Query Constraints.
+	 * Method {@link Query#total()} is called on any queries provided by this method.
+	 * Any result greater than zero is reported as an error.
 	 * The default implementation returns an empty list.
 	 */
 	protected List<Query<?>> getCustomQueryConstraints()
