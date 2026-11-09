@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE ivy-module [
 		<!ENTITY artifacts.name "exedio-cope-console">
-		<!ENTITY jackson.version "2.18.8">
 		<!ENTITY junit.version.minor "13.3">
 	]>
 <ivy-module
@@ -49,7 +48,7 @@
 		<dependency org="com.exedio" name="cope" rev="12345" conf="runtime->runtime; compile-annotations->instrument-annotations; test,example->hsqldb,mysql; instrument->instrument,servlet; ide->sources,changelog" />
 		<dependency org="com.exedio" name="copeutil" rev="1118" conf="runtime->runtime; ide->sources,changelog" />
 		<dependency org="com.fasterxml.jackson.core" name="jackson-annotations" rev="" conf="ide->sources" />
-		<dependency org="com.fasterxml.jackson.core" name="jackson-databind"    rev="&jackson.version;" conf="runtime->default; ide->sources" />
+		<dependency org="com.fasterxml.jackson.core" name="jackson-databind"    rev="2.18.8" conf="runtime->default; ide->sources" />
 		<dependency org="org.apache.ant" name="ant"       rev="1.10.11" conf="ant->default" />
 		<dependency org="org.junit.jupiter"  name="junit-jupiter-api"      rev="5.&junit.version.minor;" conf="test->default; ide->sources" />
 		<dependency org="org.junit.jupiter"  name="junit-jupiter-engine"   rev="5.&junit.version.minor;" conf="test->default" />
