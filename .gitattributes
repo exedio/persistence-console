@@ -1,0 +1,20 @@
+# Handle line endings automatically for files detected as text
+# and leave all files detected as binary untouched.
+* text=auto
+
+# enable specific diff handling
+*.java diff=java
+*.html diff=html
+*.css diff=css
+
+exedio-cope-console-log.txt merge=union
+
+# Allows diffing jars by diffing their manifests. To make it work do:
+#
+#   git config --global diff.jar.textconv /path/to/executable
+#
+# with /path/to/executable being an executable file containing single line:
+#
+#   unzip -q -c "$1" META-INF/MANIFEST.MF | dos2unix
+#
+*.jar diff=jar
