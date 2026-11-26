@@ -42,9 +42,8 @@ public class NumberIsNotZeroIntegerTest {
       CopTest.testArgs
     );
 
-    // prettier-ignore
     assertEquals(
-      List.of(MyType.negativeAndZero, MyType.positiveAndZero, MyType.forbidZero), // TODO forbidZero is wrong
+      List.of(MyType.negativeAndZero, MyType.positiveAndZero),
       cop.getItems()
     ); // Lists all number fields, that allow negative values.
     connect.connect(MODEL);
