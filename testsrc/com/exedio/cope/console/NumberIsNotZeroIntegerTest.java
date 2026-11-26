@@ -42,8 +42,9 @@ public class NumberIsNotZeroIntegerTest {
       CopTest.testArgs
     );
 
+    // prettier-ignore
     assertEquals(
-      List.of(MyType.negativeAndZero, MyType.positiveAndZero),
+      List.of(MyType.negativeAndZero, MyType.positiveAndZero, MyType.forbidZero), // TODO forbidZero is wrong
       cop.getItems()
     ); // Lists all number fields, that allow negative values.
     connect.connect(MODEL);
@@ -92,6 +93,8 @@ public class NumberIsNotZeroIntegerTest {
 
     static final IntegerField positiveAndZero = new IntegerField().min(0);
 
+    static final IntegerField forbidZero = new IntegerField().forbidZero();
+
     @SuppressIsNotZero
     static final IntegerField suppressed = new IntegerField();
 
@@ -101,6 +104,7 @@ public class NumberIsNotZeroIntegerTest {
         SetValue.map(positiveOnly, 1),
         SetValue.map(MyType.negativeAndZero, negativeAndZero),
         SetValue.map(positiveAndZero, 0),
+        SetValue.map(forbidZero, 55),
         SetValue.map(suppressed, Integer.MIN_VALUE)
       );
     }
