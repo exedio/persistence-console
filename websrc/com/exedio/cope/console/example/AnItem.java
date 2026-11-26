@@ -18,10 +18,14 @@
 
 package com.exedio.cope.console.example;
 
+import com.exedio.cope.ConstraintViolationException;
 import com.exedio.cope.CopeSchemaValue;
 import com.exedio.cope.DateField;
 import com.exedio.cope.DayField;
 import com.exedio.cope.EnumField;
+import com.exedio.cope.Feature;
+import com.exedio.cope.Field;
+import com.exedio.cope.FieldValidator;
 import com.exedio.cope.IntegerField;
 import com.exedio.cope.Item;
 import com.exedio.cope.StringField;
@@ -32,6 +36,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.TimeZone;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 @SuppressWarnings({"unused", "UnusedReturnValue"})
 class AnItem extends Item
@@ -54,6 +59,40 @@ class AnItem extends Item
 	static final EnumField<Color> color = EnumField.create(Color.class);
 
 	static final IntegerField superInteger = new IntegerField().defaultTo(3);
+
+	static final StringField validated = new StringField().optional().validate(new FieldValidator<>()
+	{
+		@Override
+		public ConstraintViolationException validate(
+				final String value,
+				final Item exceptionItem,
+				final Field<String> field)
+		{
+			//noinspection AnonymousInnerClassMayBeStatic,serial
+			return validatorEnabled.get() && "FAIL".equals(value)
+					? new ConstraintViolationException(exceptionItem, null)
+					{
+						@Override
+						public Feature getFeature()
+						{
+							return field;
+						}
+						@Override
+						protected String getMessage(final boolean withFeature)
+						{
+							return "ConstraintViolationException message";
+						}
+					}
+					: null;
+		}
+		@Override
+		public String toString()
+		{
+			return "validator";
+		}
+	});
+	@WrapInterim
+	static final AtomicBoolean validatorEnabled = new AtomicBoolean(true);
 
 
 	// for default to now
@@ -225,6 +264,29 @@ class AnItem extends Item
 	final void setSuperInteger(final int superInteger)
 	{
 		AnItem.superInteger.set(this,superInteger);
+	}
+
+	/**
+	 * Returns the value of {@link #validated}.
+	 */
+	@com.exedio.cope.instrument.Generated // customize with @Wrapper(wrap="get")
+	@java.lang.SuppressWarnings({"FinalMethodInFinalClass","RedundantSuppression","UnnecessarilyQualifiedStaticUsage"})
+	@javax.annotation.Nullable
+	final java.lang.String getValidated()
+	{
+		return AnItem.validated.get(this);
+	}
+
+	/**
+	 * Sets a new value for {@link #validated}.
+	 */
+	@com.exedio.cope.instrument.Generated // customize with @Wrapper(wrap="set")
+	@java.lang.SuppressWarnings({"FinalMethodInFinalClass","RedundantSuppression","UnnecessarilyQualifiedStaticUsage"})
+	final void setValidated(@javax.annotation.Nullable final java.lang.String validated)
+			throws
+				com.exedio.cope.StringLengthViolationException
+	{
+		AnItem.validated.set(this,validated);
 	}
 
 	/**

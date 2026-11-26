@@ -21,9 +21,11 @@ package com.exedio.cope.console;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
 import com.exedio.cope.Feature;
+import com.exedio.cope.Field;
 import com.exedio.cope.Model;
 import com.exedio.cope.NumberField;
 import com.exedio.cope.Query;
+import com.exedio.cope.console.annotations.SuppressFieldValidator;
 import com.exedio.cope.console.annotations.SuppressIsNotNegative;
 import com.exedio.cope.console.annotations.SuppressIsNotZero;
 import com.exedio.cope.misc.ConnectToken;
@@ -150,8 +152,20 @@ public class ConsoleServlet extends CopsServlet
 		return suppress(field, SuppressIsNotNegative.class);
 	}
 
+	/**
+	 * May be overridden by subclasses to suppress fields in FieldValidatorCop,
+	 * checking {@link Field#getValidator()}.
+	 * Default implementation returns true, if {@code field}
+	 * or any of it's {@link Feature#getPattern() super patterns}
+	 * is annotated with {@link SuppressFieldValidator}.
+	 */
+	protected boolean suppressFieldValidator(final Field<?> field)
+	{
+		return suppress(field, SuppressFieldValidator.class);
+	}
+
 	private static boolean suppress(
-			final NumberField<?> field,
+			final Field<?> field,
 			final Class<? extends Annotation> annotationClass)
 	{
 		for(Feature f = field; f!=null; f = f.getPattern())

@@ -212,6 +212,7 @@ abstract class ConsoleCop<S> extends Cop
 					new TypeColumnCop(args, testArgs),
 					new TypeCompletenessCop(args, testArgs),
 					new CopyConstraintCop(args, testArgs),
+					new FieldValidatorCop(args, testArgs),
 					new SingletonCop(args, testArgs),
 					new EnumSingletonCop(args, testArgs),
 					new HashConstraintCop(args, testArgs),
@@ -406,6 +407,8 @@ abstract class ConsoleCop<S> extends Cop
 				return new TypeCompletenessCop(args, new TestCop.TestArgs(request));
 			case CopyConstraintCop.TAB:
 				return new CopyConstraintCop(args, new TestCop.TestArgs(request));
+			case FieldValidatorCop.TAB:
+				return new FieldValidatorCop(args, new TestCop.TestArgs(request));
 			case SingletonCop.TAB:
 				return new SingletonCop(args, new TestCop.TestArgs(request));
 			case EnumSingletonCop.TAB:

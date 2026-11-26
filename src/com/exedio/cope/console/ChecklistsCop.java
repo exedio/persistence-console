@@ -56,6 +56,7 @@ final class ChecklistsCop extends ConsoleCop<Void>
 						new TypeColumnCop(args, testArgs),
 						new TypeCompletenessCop(args, testArgs),
 						new CopyConstraintCop(args, testArgs),
+						// TODO new FieldValidatorCop(args, testArgs),
 						new DataVaultTrailCop(args, testArgs),
 						new SingletonCop(args, testArgs),
 						new EnumSingletonCop(args, testArgs),
