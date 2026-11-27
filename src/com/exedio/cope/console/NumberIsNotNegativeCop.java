@@ -24,11 +24,7 @@ import static com.exedio.cope.console.InspectionsCop.SQL_FAILS_IF_ZERO;
 import static com.exedio.cope.console.InspectionsCop.failWithOne;
 import static com.exedio.cope.console.InspectionsCop.noFailureOnEmpty;
 
-import com.exedio.cope.Condition;
-import com.exedio.cope.DoubleField;
 import com.exedio.cope.Feature;
-import com.exedio.cope.IntegerField;
-import com.exedio.cope.LongField;
 import com.exedio.cope.NumberField;
 import com.exedio.cope.Query;
 import com.exedio.cope.SchemaInfo;
@@ -110,13 +106,6 @@ final class NumberIsNotNegativeCop extends FeatureTestCop<NumberField<?>> {
   }
 
   private static Query<?> getQuery(final NumberField<?> field) {
-    final Condition condition;
-    // TODO use NumberField#lessZero when available in cope
-    if (field instanceof final IntegerField f) condition = f.less(0);
-    else if (field instanceof final LongField f) condition = f.less(0l);
-    else if (field instanceof final DoubleField f) condition = f.less(0.0);
-    else throw new RuntimeException(field.toString());
-
-    return field.getType().newQuery(condition);
+    return field.getType().newQuery(field.lessZero());
   }
 }
