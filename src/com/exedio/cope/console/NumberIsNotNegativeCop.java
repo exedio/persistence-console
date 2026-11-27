@@ -80,11 +80,7 @@ final class NumberIsNotNegativeCop extends FeatureTestCop<NumberField<?>> {
   boolean acceptsItem(final NumberField<?> field) {
     if (app.suppressNumberIsNotNegative(field)) return false;
 
-    // TODO use NumberField#isMinimumLessZero when available in cope
-    if (field instanceof final IntegerField f) return f.getMinimum() < 0;
-    if (field instanceof final LongField f) return f.getMinimum() < 0;
-    if (field instanceof final DoubleField f) return f.getMinimum() < 0;
-    else throw new RuntimeException(field.toString());
+    return field.allowsNegativeValues();
   }
 
   @Override
