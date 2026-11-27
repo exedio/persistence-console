@@ -23,7 +23,6 @@ import static com.exedio.cope.console.InspectionsCop.NO_FAILURE_ON_EMPTY;
 import static com.exedio.cope.console.InspectionsCop.SQL_FAILS_IF_ZERO;
 import static com.exedio.cope.console.InspectionsCop.failWithOne;
 import static com.exedio.cope.console.InspectionsCop.noFailureOnEmpty;
-import static java.lang.String.valueOf;
 
 import com.exedio.cope.Condition;
 import com.exedio.cope.DoubleField;
@@ -91,20 +90,10 @@ final class NumberIsNotZeroCop extends FeatureTestCop<NumberField<?>> {
   private static final List<Column<NumberField<?>>> COLUMNS = List.of(
     column("Field", NumberField::toString),
     column("Type", field -> field.getValueClass().getSimpleName()),
-    columnNonFilterable("Minimum", field -> {
-      // TODO use some generic function when available in cope
-      if (field instanceof final IntegerField f) return valueOf(f.getMinimum());
-      if (field instanceof final LongField f) return valueOf(f.getMinimum());
-      if (field instanceof final DoubleField f) return valueOf(f.getMinimum());
-      else throw new RuntimeException(field.toString());
-    }),
-    columnNonFilterable("Maximum", field -> {
-      // TODO use some generic function when available in cope
-      if (field instanceof final IntegerField f) return valueOf(f.getMaximum());
-      if (field instanceof final LongField f) return valueOf(f.getMaximum());
-      if (field instanceof final DoubleField f) return valueOf(f.getMaximum());
-      else throw new RuntimeException(field.toString());
-    })
+    columnNonFilterable("Minimum", field ->
+      field.getMinimumNumber().toString()
+    ),
+    columnNonFilterable("Maximum", field -> field.getMaximumNumber().toString())
   );
 
   @Override
