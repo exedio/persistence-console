@@ -80,17 +80,7 @@ final class NumberIsNotZeroCop extends FeatureTestCop<NumberField<?>> {
   boolean acceptsItem(final NumberField<?> field) {
     if (app.suppressNumberIsNotZero(field)) return false;
 
-    // TODO use NumberField#isMinimumLessOrEqualZero and #isMaximumGreaterOrEqualZero when available in cope
-    if (field instanceof final IntegerField f) return (
-      f.getMinimum() <= 0 && 0 <= f.getMaximum()
-    );
-    if (field instanceof final LongField f) return (
-      f.getMinimum() <= 0 && 0 <= f.getMaximum()
-    );
-    if (field instanceof final DoubleField f) return (
-      f.getMinimum() <= 0 && 0 <= f.getMaximum()
-    );
-    else throw new RuntimeException(field.toString());
+    return field.allowsZeroValue();
   }
 
   @Override
