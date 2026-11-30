@@ -231,8 +231,18 @@ public final class ExampleServlet extends CopsServlet
 		Main.model.createSchema();
 		try(var tx = Main.model.startTransactionTry(thisClass.getName() + "#createSampleData"))
 		{
-			new AnItem("aField1", AnItem.Letter.A, AnItem.Letter.A, AnItem.Color.blue35);
-			new AnItem("aField2", AnItem.Letter.A, AnItem.Letter.B, AnItem.Color.blue35);
+			final var ok = new AnItem("aField1", AnItem.Letter.A, AnItem.Letter.A, AnItem.Color.blue35);
+			ok.setValidated("OK");
+			final var fail = new AnItem("aField2", AnItem.Letter.A, AnItem.Letter.B, AnItem.Color.blue35);
+			try
+			{
+				AnItem.validatorEnabled.set(false);
+				fail.setValidated("FAIL");
+			}
+			finally
+			{
+				AnItem.validatorEnabled.set(true);
+			}
 			new ASubItem("aField1s", AnItem.Letter.A, AnItem.Letter.C, AnItem.Color.blue35, "aSubField1s");
 			new ASubItem("aField2s", AnItem.Letter.A, AnItem.Letter.D, AnItem.Color.blue35, "aSubField2s");
 			new ASubItem("aField3s", AnItem.Letter.A, AnItem.Letter.A, AnItem.Color.blue35, "aSubField3s");

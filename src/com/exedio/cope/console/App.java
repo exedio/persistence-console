@@ -23,6 +23,7 @@ import static java.util.Objects.requireNonNull;
 import com.exedio.cope.Model;
 import com.exedio.cope.NumberField;
 import com.exedio.cope.Query;
+import com.exedio.cope.StringField;
 import com.exedio.cope.reflect.FeatureField;
 import com.exedio.cope.reflect.TypeField;
 import java.util.HashMap;
@@ -81,5 +82,10 @@ final class App
 	boolean suppressNumberIsNotNegative(final NumberField<?> field)
 	{
 		return servlet.suppressNumberIsNotNegative(field);
+	}
+
+	boolean suppressFieldValidator(final StringField field)
+	{
+		return servlet.suppressFieldValidator(field);
 	}
 }
